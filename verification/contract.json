@@ -1,0 +1,8 @@
+{
+  "scope": "渲染固定宽度进度条，检查进度单调性和终态。总数限 10¹⁵ 以内，支持非交互时仅输出终态。",
+  "domain": "0 到 9 的总数和进度交叉，检查失败不更改状态。",
+  "mutant": [
+    "    if b.done || b.total <= 0 || b.total > 1000000000000000 || value < b.current || value > b.total || b.width < 1 || b.width > 256 { return false; }",
+    "    if b.done || b.total <= 0 || b.total > 1000000000000000 || value < b.current || value >= b.total || b.width < 1 || b.width > 256 { return false; }"
+  ]
+}
